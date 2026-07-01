@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Four Bets — Field Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14171D;
+    --ink-soft:#1D222B;
+    --paper:#EDE6D8;
+    --paper-hi:#F6F1E6;
+    --text-dark:#1B1B18;
+    --text-dim:#6B6455;
+    --text-light:#F4EFE6;
+    --text-light-dim:#A9A498;
+    --rule:#C9BFA9;
+
+    --c-defense:#AE3A2C;
+    --c-finance:#2C6B5A;
+    --c-construction:#B96F2E;
+    --c-payments:#2B3C68;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text-dark);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  a{color:inherit;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(174,58,44,0.16), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 90% 10%, rgba(43,60,104,0.22), transparent 55%),
+      var(--ink);
+    color:var(--text-light);
+    padding:6.5rem 6vw 5rem;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid rgba(244,239,230,0.12);
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(180deg, rgba(244,239,230,0.035) 0px, rgba(244,239,230,0.035) 1px, transparent 1px, transparent 3px);
+    pointer-events:none;
+  }
+  .hero-inner{ max-width:920px; position:relative; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--text-light-dim);
+    display:flex;
+    align-items:center;
+    gap:0.6em;
+    margin-bottom:1.6rem;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:#C2775B; }
+
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(2.4rem, 5.2vw, 4.3rem);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+    margin:0 0 1.6rem;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:#C2775B;
+  }
+  .hero p.lede{
+    font-size:1.08rem;
+    line-height:1.65;
+    color:var(--text-light-dim);
+    max-width:620px;
+    margin:0 0 2.2rem;
+  }
+  .hero .legend{
+    display:flex; flex-wrap:wrap; gap:1.6rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.04em;
+    color:var(--text-light-dim);
+    border-top:1px solid rgba(244,239,230,0.14);
+    padding-top:1.4rem;
+  }
+  .legend span{ display:flex; align-items:center; gap:0.5em; }
+  .legend i{ width:9px; height:9px; display:inline-block; border-radius:1px; }
+
+  /* ---------- GRID ---------- */
+  .grid{
+    background:var(--ink);
+    padding:0 6vw 7rem;
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    max-width:1400px;
+    margin:0 auto;
+  }
+  @media (max-width: 880px){
+    .grid{ grid-template-columns:1fr; padding:0 5vw 4rem;}
+  }
+
+  .card{
+    background:var(--paper);
+    padding:3rem 2.8rem 2.8rem;
+    position:relative;
+    overflow:hidden;
+    border-top:5px solid var(--accent);
+    transition:transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 20px 40px -18px rgba(0,0,0,0.5);
+  }
+  .card:nth-child(1){ --accent: var(--c-defense); }
+  .card:nth-child(2){ --accent: var(--c-finance); }
+  .card:nth-child(3){ --accent: var(--c-construction); }
+  .card:nth-child(4){ --accent: var(--c-payments); }
+
+  /* stamp */
+  .stamp{
+    position:absolute;
+    top:1.7rem; right:1.7rem;
+    width:108px; height:108px;
+    border-radius:50%;
+    border:2px solid var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-9deg);
+    opacity:0.9;
+    transition:transform 0.35s ease;
+  }
+  .card:hover .stamp{ transform:rotate(-4deg) scale(1.04); }
+  .stamp::before{
+    content:"";
+    position:absolute; inset:6px;
+    border:1px solid var(--accent);
+    border-radius:50%;
+    opacity:0.55;
+  }
+  .stamp-text{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.58rem;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    text-align:center;
+    line-height:1.35;
+    padding:0 0.6rem;
+  }
+
+  .card-sector{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:0.9rem;
+    max-width:70%;
+  }
+
+  .card h2{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:2.15rem;
+    letter-spacing:-0.01em;
+    margin:0 0 0.5rem;
+    color:var(--text-dark);
+    max-width:75%;
+  }
+  .card .tagline{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.05rem;
+    color:var(--text-dim);
+    margin:0 0 1.7rem;
+    max-width:80%;
+  }
+
+  .facts{
+    display:flex; flex-wrap:wrap; gap:0 1.4rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.74rem;
+    color:var(--text-dark);
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    padding:0.85rem 0;
+    margin-bottom:1.9rem;
+  }
+  .facts .f{ display:flex; gap:0.4em; white-space:nowrap; }
+  .facts .f b{ color:var(--text-dim); font-weight:500; }
+
+  .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:0.6rem;
+  }
+  .card h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.3rem;
+    line-height:1.28;
+    margin:0 0 1rem;
+    color:var(--text-dark);
+  }
+  .card p{
+    font-size:0.98rem;
+    line-height:1.68;
+    color:#3B372E;
+    margin:0 0 1.1rem;
+  }
+  .card p:last-of-type{ margin-bottom:1.8rem; }
+
+  .lesson{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    line-height:1.55;
+    color:var(--text-dark);
+    background:var(--paper-hi);
+    border-left:3px solid var(--accent);
+    padding:0.8rem 1rem;
+    margin:0 0 1.8rem;
+  }
+  .lesson b{ color:var(--accent); }
+
+  .visit{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5em;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--text-dark);
+    border-bottom:1px solid var(--accent);
+    padding-bottom:2px;
+  }
+  .visit:hover{ color:var(--accent); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);
+    color:var(--text-light-dim);
+    padding:2.6rem 6vw 3.2rem;
+    border-top:1px solid rgba(244,239,230,0.12);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.03em;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:1rem;
+    max-width:1400px;
+    margin:0 auto;
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span> field notes — four companies, one sitting</div>
+    <h1>Same playbook, <em>four disguises.</em></h1>
+    <p class="lede">Air defense, AI accounting, construction finance, and payments collection have almost nothing in common on paper. Look at how each one is actually winning customers and the same instinct shows up everywhere: find the trusted middleman, remove the one thing stopping people from switching, and let the boring plumbing do the convincing.</p>
+    <div class="legend">
+      <span><i style="background:var(--c-defense)"></i>Air defense</span>
+      <span><i style="background:var(--c-finance)"></i>AI accounting</span>
+      <span><i style="background:var(--c-construction)"></i>Construction finance</span>
+      <span><i style="background:var(--c-payments)"></i>Payments collection</span>
+    </div>
+  </div>
+</section>
+
+<div class="grid">
+
+  <!-- ALTA ARES -->
+  <article class="card">
+    <div class="stamp"><div class="stamp-text">€50M<br>RAISED<br>JUN '26</div></div>
+    <div class="card-sector">Sector — Air defense / counter-drone</div>
+    <h2>Alta Ares</h2>
+    <p class="tagline">The autonomous interceptor stack for allied militaries.</p>
+    <div class="facts">
+      <span class="f"><b>HQ</b> Paris + 7 sites</span>
+      <span class="f"><b>Latest round</b> €50M</span>
+      <span class="f"><b>Products</b> Blackbird · X-Lock · Gamma ISTAR</span>
+    </div>
+    <div class="kicker">The move worth studying</div>
+    <h3>The office map is the actual moat</h3>
+    <p>Seven cities already, two more landing this year — Paris, Toulouse, Kyiv, Abu Dhabi, New York, Athens, soon Munich and London. Most companies at this stage don't need a New York desk for talent. They need it for eligibility: allied defense budgets increasingly require a domestic industrial footprint before a company can even bid. Alta Ares is pre-registering itself as a local supplier in every market it wants to sell into, years ahead of the actual contracts.</p>
+    <p>The other tell is teaming with MBDA and Airbus within five days of each other in June 2026 — two primes that compete with each other on plenty else. Rather than picking a house and betting everything on it, Alta Ares is positioning itself as the neutral AI layer any prime needs, the way a chip supplier sells into every phone maker instead of building its own handset. Embedded in everyone's supply chain, no single relationship going cold can sink you.</p>
+    <div class="lesson"><b>Lesson —</b> in regulated markets, distribution isn't sales, it's eligibility. Build presence before you build pipeline.</div>
+    <a class="visit" href="https://www.altaares.com" target="_blank" rel="noopener">altaares.com ↗</a>
+  </article>
+
+  <!-- LIGHT -->
+  <article class="card">
+    <div class="stamp"><div class="stamp-text">$43M<br>TOTAL<br>RAISED</div></div>
+    <div class="card-sector">Sector — AI-native finance & accounting</div>
+    <h2>Light</h2>
+    <p class="tagline">Rebuilding the general ledger from zero, not bolting AI onto it.</p>
+    <div class="facts">
+      <span class="f"><b>HQ</b> Copenhagen</span>
+      <span class="f"><b>Series A</b> $30M</span>
+      <span class="f"><b>Clients</b> Lovable · Sana Labs · Legora</span>
+    </div>
+    <div class="kicker">The move worth studying</div>
+    <h3>Selling AI software by selling it to AI companies first</h3>
+    <p>Light's reference customers aren't steady, decade-old enterprises — they're Lovable, Sana Labs, Legora, companies whose own headcount and revenue are 10x-ing inside a year. Anyone can call themselves AI-native. Keeping a company's books straight while it scales that violently is a much harder test to pass than winning over a business that's been flat for years. Clear that bar, and the pitch to everyone growing slower writes itself.</p>
+    <p>Worth clocking too: a chunk of Light's investor base is former customers who put money in after using the product. When the people buying something are also the ones funding it, the incentives line up in a way that quietly answers the question every next buyer asks before signing — who else already trusted this with their numbers.</p>
+    <div class="lesson"><b>Lesson —</b> your hardest customer is your best reference. Win the buyer everyone assumes will break you.</div>
+    <a class="visit" href="https://light.inc/platform" target="_blank" rel="noopener">light.inc ↗</a>
+  </article>
+
+  <!-- PILLAR -->
+  <article class="card">
+    <div class="stamp"><div class="stamp-text">€12M<br>SEED<br>MAY '26</div></div>
+    <div class="card-sector">Sector — Construction finance & operations</div>
+    <h2>Pillar</h2>
+    <p class="tagline">Site costs, margins, and cash flow, run through a WhatsApp thread.</p>
+    <div class="facts">
+      <span class="f"><b>HQ</b> Milan</span>
+      <span class="f"><b>Total raised</b> €15.2M</span>
+      <span class="f"><b>Founded</b> 2025</span>
+    </div>
+    <div class="kicker">The move worth studying</div>
+    <h3>Pick the sector nobody wants and own the whole thing</h3>
+    <p>Construction is about as unglamorous a vertical as a fintech founder could choose — only one in five Italian construction firms run any kind of site-management software, and most still track job costs off paper delivery notes and group chats. Pillar didn't try to drag crews onto a new app. It built the product to live inside the WhatsApp thread that already exists: voice notes turn into structured site reports, photos turn into delivery records, no new habit required from anyone on site.</p>
+    <p>The speed that unlocked is the real story — pre-seed to a €12M seed in under eight months, €1M in recurring revenue inside the first four months of 2026, in a market everyone assumed was too analog to fund. Fragmented, offline, unloved sectors are exactly where one well-built platform ends up owning the category, precisely because nobody bothered building the alternative first.</p>
+    <div class="lesson"><b>Lesson —</b> don't fight the tool people already use. Build inside it.</div>
+    <a class="visit" href="https://www.pillar.it/pillar-ai/en-gb" target="_blank" rel="noopener">pillar.it ↗</a>
+  </article>
+
+  <!-- ADFIN -->
+  <article class="card">
+    <div class="stamp"><div class="stamp-text">$18M<br>SERIES A<br>MAY '26</div></div>
+    <div class="card-sector">Sector — Payments & credit control</div>
+    <h2>Adfin</h2>
+    <p class="tagline">One rail for direct debit, cards, and chasing the money down.</p>
+    <div class="facts">
+      <span class="f"><b>HQ</b> London</span>
+      <span class="f"><b>Total raised</b> $30M+</span>
+      <span class="f"><b>Customers</b> 1,500+ SMEs</span>
+    </div>
+    <div class="kicker">The move worth studying</div>
+    <h3>Turning accountants into an unpaid sales team</h3>
+    <p>The sharpest thing here isn't the AI credit-control agent, it's the Accountants & Bookkeepers Club — join as a firm and your own transaction fee drifts toward zero the more clients you bring onto the platform. Accountants are the one advisor nearly every small business already trusts with money decisions. Instead of chasing thousands of sole traders one at a time, Adfin recruits the few hundred people those sole traders already listen to, and lets referrals do the selling.</p>
+    <p>Then there's the pricing table on their own site, aimed squarely at the direct-debit incumbent: GoCardless charges on every retried payment whether it fails or not, Adfin only charges on success. Pair that with "we migrate your existing mandates so your customers do nothing," and the two real reasons anyone stays with an incumbent — inertia and switching cost — quietly disappear, without a word said about features.</p>
+    <div class="lesson"><b>Lesson —</b> find who your buyer already trusts, and sell to them instead.</div>
+    <a class="visit" href="https://adfin.com" target="_blank" rel="noopener">adfin.com ↗</a>
+  </article>
+
+</div>
+
+<footer>
+  <span>Four companies, one working thesis — the switching cost is always the real product.</span>
+  <span>Compiled July 2026</span>
+</footer>
+
+</body>
+</html>
